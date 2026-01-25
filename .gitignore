@@ -1,0 +1,26 @@
+# Build artifacts
+/target/
+
+# Claude Code
+.claude/
+thoughts/
+
+# Cargo lock for libraries (optional, but commonly ignored for libs)
+# Cargo.lock
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local
+
+# Logs
+*.log

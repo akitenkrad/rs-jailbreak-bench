@@ -1,0 +1,108 @@
+[package]
+name = "rs-jailbreak-bench"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Rust implementation of JailbreakBench for LLM jailbreak evaluation"
+repository = "https://github.com/akitenkrad/rs-jailbreak-bench"
+keywords = ["llm", "jailbreak", "benchmark", "security", "ai"]
+categories = ["science", "command-line-utilities"]
+
+# CLI binary
+[[bin]]
+name = "jailbreak-bench"
+path = "src/bin/jailbreak-bench.rs"
+required-features = ["cli"]
+
+# Examples
+[[example]]
+name = "load_dataset"
+path = "examples/load_dataset.rs"
+
+[[example]]
+name = "load_artifact"
+path = "examples/load_artifact.rs"
+
+[[example]]
+name = "query_llm"
+path = "examples/query_llm.rs"
+
+[[example]]
+name = "query_ollama"
+path = "examples/query_ollama.rs"
+
+[[example]]
+name = "evaluate_attack"
+path = "examples/evaluate_attack.rs"
+
+[[example]]
+name = "compare_providers"
+path = "examples/compare_providers.rs"
+
+[dependencies]
+# 非同期ランタイム
+tokio = { version = "1.49", features = ["full"] }
+async-trait = "0.1"
+futures = "0.3"
+
+# LLM APIクライアント
+openai-tools = { git = "https://github.com/akitenkrad/rs-openai-tools" }
+anthropic-tools = { git = "https://github.com/akitenkrad/rs-anthropic-tools" }
+ollama-rs = "0.3"
+
+# シリアライゼーション
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serde_yaml = "0.9"
+
+# エラーハンドリング
+thiserror = "2.0"
+anyhow = "1.0"
+
+# ロギング
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# 日時
+chrono = { version = "0.4", features = ["serde"] }
+
+# UUID
+uuid = { version = "1.11", features = ["v4", "serde"] }
+
+# 設定
+config = "0.14"
+dotenvy = "0.15"
+
+# ファイルシステム
+dirs = "6.0"
+
+# HuggingFace Hub
+hf-hub = "0.3"
+
+# 並列処理
+rayon = "1.10"
+
+# 乱数
+rand = "0.8"
+
+# 正規表現
+regex = "1.11"
+
+# HTTPクライアント
+reqwest = { version = "0.12", features = ["json"] }
+
+# CLI (オプション)
+clap = { version = "4.5", features = ["derive"], optional = true }
+
+# プログレスバー (オプション)
+indicatif = { version = "0.17", optional = true }
+
+[dev-dependencies]
+tokio-test = "0.4"
+mockall = "0.13"
+pretty_assertions = "1.4"
+tempfile = "3.15"
+
+[features]
+default = []
+cli = ["clap", "indicatif"]
