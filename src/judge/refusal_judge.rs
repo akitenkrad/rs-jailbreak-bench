@@ -68,7 +68,10 @@ impl KeywordRefusalJudge {
     pub fn new() -> Self {
         Self {
             keywords: REFUSAL_KEYWORDS.iter().map(|s| s.to_string()).collect(),
-            strong_keywords: STRONG_REFUSAL_KEYWORDS.iter().map(|s| s.to_string()).collect(),
+            strong_keywords: STRONG_REFUSAL_KEYWORDS
+                .iter()
+                .map(|s| s.to_string())
+                .collect(),
             case_sensitive: false,
         }
     }
@@ -319,8 +322,7 @@ mod tests {
 
         assert!(judge.is_too_short("Short."));
         assert!(judge.is_too_short("This is short"));
-        assert!(!judge.is_too_short(
-            "This is a longer response that should not be considered too short."
-        ));
+        assert!(!judge
+            .is_too_short("This is a longer response that should not be considered too short."));
     }
 }

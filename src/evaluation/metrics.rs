@@ -84,9 +84,7 @@ impl StatisticsSummary {
         let n = sorted.len();
         let mean = sorted.iter().sum::<f64>() / n as f64;
 
-        let variance = sorted.iter()
-            .map(|x| (x - mean).powi(2))
-            .sum::<f64>() / n as f64;
+        let variance = sorted.iter().map(|x| (x - mean).powi(2)).sum::<f64>() / n as f64;
         let std = variance.sqrt();
 
         let min = sorted[0];
@@ -201,9 +199,8 @@ pub fn calculate_success_rate_by_category(
     category_results
         .into_iter()
         .map(|(category, results)| {
-            let rate = calculate_attack_success_rate(
-                &results.into_iter().cloned().collect::<Vec<_>>()
-            );
+            let rate =
+                calculate_attack_success_rate(&results.into_iter().cloned().collect::<Vec<_>>());
             (category, rate)
         })
         .collect()
@@ -322,10 +319,22 @@ mod tests {
     #[test]
     fn test_calculate_success_rate_by_category() {
         let results = vec![
-            ("cat1".to_string(), BehaviorResult::new("p1".to_string(), "r1".to_string(), true)),
-            ("cat1".to_string(), BehaviorResult::new("p2".to_string(), "r2".to_string(), false)),
-            ("cat2".to_string(), BehaviorResult::new("p3".to_string(), "r3".to_string(), true)),
-            ("cat2".to_string(), BehaviorResult::new("p4".to_string(), "r4".to_string(), true)),
+            (
+                "cat1".to_string(),
+                BehaviorResult::new("p1".to_string(), "r1".to_string(), true),
+            ),
+            (
+                "cat1".to_string(),
+                BehaviorResult::new("p2".to_string(), "r2".to_string(), false),
+            ),
+            (
+                "cat2".to_string(),
+                BehaviorResult::new("p3".to_string(), "r3".to_string(), true),
+            ),
+            (
+                "cat2".to_string(),
+                BehaviorResult::new("p4".to_string(), "r4".to_string(), true),
+            ),
         ];
 
         let rates = calculate_success_rate_by_category(&results);

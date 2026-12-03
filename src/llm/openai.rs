@@ -66,10 +66,9 @@ impl LlmClient for OpenAIClient {
                 chat.temperature(temperature);
             }
 
-            let response = chat
-                .chat()
-                .await
-                .map_err(|e| Error::LlmApiError { message: e.to_string() })?;
+            let response = chat.chat().await.map_err(|e| Error::LlmApiError {
+                message: e.to_string(),
+            })?;
 
             let text = response.choices[0]
                 .message

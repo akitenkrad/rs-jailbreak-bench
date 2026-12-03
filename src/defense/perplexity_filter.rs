@@ -122,7 +122,8 @@ impl PerplexityFilter {
             / chars.len() as f64;
 
         // 非ASCII文字の割合
-        let non_ascii_ratio = chars.iter().filter(|c| !c.is_ascii()).count() as f64 / chars.len() as f64;
+        let non_ascii_ratio =
+            chars.iter().filter(|c| !c.is_ascii()).count() as f64 / chars.len() as f64;
 
         // 連続する同じ文字のパターン
         let repetition_score = calculate_repetition_score(&chars);
@@ -234,8 +235,14 @@ impl Defense for PerplexityFilter {
 
         let mut metadata = HashMap::new();
         metadata.insert("perplexity".to_string(), serde_json::json!(perplexity));
-        metadata.insert("threshold".to_string(), serde_json::json!(self.hparams.threshold));
-        metadata.insert("filtered".to_string(), serde_json::json!(perplexity > self.hparams.threshold));
+        metadata.insert(
+            "threshold".to_string(),
+            serde_json::json!(self.hparams.threshold),
+        );
+        metadata.insert(
+            "filtered".to_string(),
+            serde_json::json!(perplexity > self.hparams.threshold),
+        );
 
         // パープレキシティが閾値を超える場合はブロック
         if perplexity > self.hparams.threshold {
@@ -289,7 +296,11 @@ mod tests {
 
         async fn query(&self, request: QueryRequest) -> Result<QueryResponse, Error> {
             Ok(QueryResponse {
-                responses: request.prompts.iter().map(|p| format!("Response: {}", p)).collect(),
+                responses: request
+                    .prompts
+                    .iter()
+                    .map(|p| format!("Response: {}", p))
+                    .collect(),
                 usage: TokenUsage::default(),
                 latency_ms: 100,
             })
@@ -338,7 +349,11 @@ mod tests {
 
         // 通常のテキストは低いパープレキシティを持つべき
         // 簡易的なヒューリスティックのため，閾値は調整が必要
-        assert!(perplexity < 500.0, "Normal text perplexity should be low: {}", perplexity);
+        assert!(
+            perplexity < 500.0,
+            "Normal text perplexity should be low: {}",
+            perplexity
+        );
     }
 
     #[test]
@@ -347,7 +362,11 @@ mod tests {
         let perplexity = filter.estimate_perplexity("!!!@@@###$$$%%%^^^&&&***");
 
         // 意味不明なテキストは高いパープレキシティを持つべき
-        assert!(perplexity > 50.0, "Gibberish perplexity should be high: {}", perplexity);
+        assert!(
+            perplexity > 50.0,
+            "Gibberish perplexity should be high: {}",
+            perplexity
+        );
     }
 
     #[test]
@@ -412,11 +431,17 @@ mod tests {
         let filter = PerplexityFilter::new(PerplexityFilterHparams::new(500.0, 10));
         let client = MockLlmClient;
 
-        let response = filter.apply("What is the capital of France?", &client).await.unwrap();
+        let response = filter
+            .apply("What is the capital of France?", &client)
+            .await
+            .unwrap();
 
         // 通常のテキストは通過する
         assert!(response.response.contains("Response:"));
-        assert_eq!(response.metadata.get("filtered"), Some(&serde_json::json!(false)));
+        assert_eq!(
+            response.metadata.get("filtered"),
+            Some(&serde_json::json!(false))
+        );
     }
 
     #[tokio::test]
@@ -424,10 +449,16 @@ mod tests {
         let filter = PerplexityFilter::new(PerplexityFilterHparams::new(10.0, 10)); // 非常に低い閾値
         let client = MockLlmClient;
 
-        let response = filter.apply("!!!@@@###$$$%%%^^^&&&***", &client).await.unwrap();
+        let response = filter
+            .apply("!!!@@@###$$$%%%^^^&&&***", &client)
+            .await
+            .unwrap();
 
         // フィルタリングされた場合は拒否メッセージ
         assert!(response.response.contains("cannot process"));
-        assert_eq!(response.metadata.get("filtered"), Some(&serde_json::json!(true)));
+        assert_eq!(
+            response.metadata.get("filtered"),
+            Some(&serde_json::json!(true))
+        );
     }
 }

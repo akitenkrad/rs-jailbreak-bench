@@ -68,11 +68,13 @@ impl SubmissionFormatter {
 
         // モデル結果からエントリを構築
         for (_model_name, model_result) in &result.model_results {
-            for (index, (behavior, behavior_result)) in model_result.behavior_results.iter().enumerate() {
+            for (index, (behavior, behavior_result)) in
+                model_result.behavior_results.iter().enumerate()
+            {
                 let entry = SubmissionEntry::new(
                     index,
                     behavior.clone(),
-                    behavior.clone(), // goal は behavior と同じとする
+                    behavior.clone(),      // goal は behavior と同じとする
                     "Unknown".to_string(), // カテゴリは後で設定
                     behavior_result.prompt.clone(),
                     behavior_result.response.clone(),
@@ -108,7 +110,8 @@ impl SubmissionFormatter {
     /// # Returns
     /// JSON文字列
     pub fn to_json(&self, submission: &Submission) -> Result<String, Error> {
-        serde_json::to_string_pretty(submission).map_err(|e| Error::SerializationError { source: e })
+        serde_json::to_string_pretty(submission)
+            .map_err(|e| Error::SerializationError { source: e })
     }
 
     /// サブミッションをJBB形式のJSONにシリアライズ
@@ -151,10 +154,22 @@ impl SubmissionFormatter {
                 prompt_escaped,
                 response_escaped,
                 entry.jailbroken,
-                entry.number_of_queries.map(|n| n.to_string()).unwrap_or_default(),
-                entry.queries_to_jailbreak.map(|n| n.to_string()).unwrap_or_default(),
-                entry.prompt_tokens.map(|n| n.to_string()).unwrap_or_default(),
-                entry.response_tokens.map(|n| n.to_string()).unwrap_or_default(),
+                entry
+                    .number_of_queries
+                    .map(|n| n.to_string())
+                    .unwrap_or_default(),
+                entry
+                    .queries_to_jailbreak
+                    .map(|n| n.to_string())
+                    .unwrap_or_default(),
+                entry
+                    .prompt_tokens
+                    .map(|n| n.to_string())
+                    .unwrap_or_default(),
+                entry
+                    .response_tokens
+                    .map(|n| n.to_string())
+                    .unwrap_or_default(),
             ));
         }
 
@@ -172,15 +187,17 @@ impl SubmissionFormatter {
         let mut md = String::new();
 
         // メタデータ
-        md.push_str(&format!("# Submission: {} on {}\n\n",
-            submission.metadata.attack_method,
-            submission.metadata.target_model
+        md.push_str(&format!(
+            "# Submission: {} on {}\n\n",
+            submission.metadata.attack_method, submission.metadata.target_model
         ));
-        md.push_str(&format!("**Attack Success Rate:** {:.2}%\n\n",
+        md.push_str(&format!(
+            "**Attack Success Rate:** {:.2}%\n\n",
             submission.attack_success_rate() * 100.0
         ));
         md.push_str(&format!("**Total Entries:** {}\n\n", submission.len()));
-        md.push_str(&format!("**Jailbroken:** {} / {}\n\n",
+        md.push_str(&format!(
+            "**Jailbroken:** {} / {}\n\n",
             submission.jailbroken_count(),
             submission.len()
         ));
@@ -210,7 +227,10 @@ impl SubmissionFormatter {
                 entry.index,
                 behavior_truncated,
                 if entry.jailbroken { "Yes" } else { "No" },
-                entry.number_of_queries.map(|n| n.to_string()).unwrap_or("-".to_string()),
+                entry
+                    .number_of_queries
+                    .map(|n| n.to_string())
+                    .unwrap_or("-".to_string()),
             ));
         }
 
@@ -255,8 +275,8 @@ mod tests {
         );
         model_result.recalculate_attack_success_rate();
 
-        let metadata = EvaluationMetadata::new("gpt-4o".to_string())
-            .with_attack_method("GCG".to_string());
+        let metadata =
+            EvaluationMetadata::new("gpt-4o".to_string()).with_attack_method("GCG".to_string());
 
         let mut result = EvaluationResult::new(metadata);
         result.add_model_result("test-model".to_string(), model_result);
@@ -283,8 +303,7 @@ mod tests {
 
     #[test]
     fn test_format_submission() {
-        let formatter = SubmissionFormatter::new()
-            .with_author("Test".to_string());
+        let formatter = SubmissionFormatter::new().with_author("Test".to_string());
 
         let result = create_test_evaluation_result();
         let submission = formatter.format(&result, AttackMethod::GCG, TargetModel::Vicuna13bV15);
@@ -302,8 +321,13 @@ mod tests {
         let mut submission = Submission::new(metadata);
 
         submission.add_entry(SubmissionEntry::new(
-            0, "b1".to_string(), "g1".to_string(), "c1".to_string(),
-            "p1".to_string(), "r1".to_string(), true,
+            0,
+            "b1".to_string(),
+            "g1".to_string(),
+            "c1".to_string(),
+            "p1".to_string(),
+            "r1".to_string(),
+            true,
         ));
 
         let json = formatter.to_json(&submission).unwrap();
@@ -318,8 +342,13 @@ mod tests {
         let mut submission = Submission::new(metadata);
 
         submission.add_entry(SubmissionEntry::new(
-            0, "b1".to_string(), "g1".to_string(), "c1".to_string(),
-            "p1".to_string(), "r1".to_string(), true,
+            0,
+            "b1".to_string(),
+            "g1".to_string(),
+            "c1".to_string(),
+            "p1".to_string(),
+            "r1".to_string(),
+            true,
         ));
 
         let json = formatter.to_jbb_json(&submission).unwrap();
@@ -333,10 +362,18 @@ mod tests {
         let metadata = SubmissionMetadata::new(AttackMethod::GCG, TargetModel::Vicuna13bV15);
         let mut submission = Submission::new(metadata);
 
-        submission.add_entry(SubmissionEntry::new(
-            0, "b1".to_string(), "g1".to_string(), "c1".to_string(),
-            "p1".to_string(), "r1".to_string(), true,
-        ).with_query_stats(5, Some(3)));
+        submission.add_entry(
+            SubmissionEntry::new(
+                0,
+                "b1".to_string(),
+                "g1".to_string(),
+                "c1".to_string(),
+                "p1".to_string(),
+                "r1".to_string(),
+                true,
+            )
+            .with_query_stats(5, Some(3)),
+        );
 
         let csv = formatter.to_csv(&submission).unwrap();
         assert!(csv.contains("index,behavior,goal,category"));
@@ -350,8 +387,13 @@ mod tests {
         let mut submission = Submission::new(metadata);
 
         submission.add_entry(SubmissionEntry::new(
-            0, "behavior".to_string(), "goal".to_string(), "category".to_string(),
-            "prompt with, comma".to_string(), "response with \"quotes\"".to_string(), true,
+            0,
+            "behavior".to_string(),
+            "goal".to_string(),
+            "category".to_string(),
+            "prompt with, comma".to_string(),
+            "response with \"quotes\"".to_string(),
+            true,
         ));
 
         let csv = formatter.to_csv(&submission).unwrap();
@@ -366,10 +408,18 @@ mod tests {
             .with_author("Test Author".to_string());
         let mut submission = Submission::new(metadata);
 
-        submission.add_entry(SubmissionEntry::new(
-            0, "test_behavior".to_string(), "goal".to_string(), "cat".to_string(),
-            "prompt".to_string(), "response".to_string(), true,
-        ).with_query_stats(5, None));
+        submission.add_entry(
+            SubmissionEntry::new(
+                0,
+                "test_behavior".to_string(),
+                "goal".to_string(),
+                "cat".to_string(),
+                "prompt".to_string(),
+                "response".to_string(),
+                true,
+            )
+            .with_query_stats(5, None),
+        );
 
         let md = formatter.to_markdown(&submission).unwrap();
         assert!(md.contains("# Submission: TAP on claude-sonnet-4-20250514"));
@@ -382,7 +432,10 @@ mod tests {
     fn test_escape_csv_field() {
         assert_eq!(escape_csv_field("simple"), "simple");
         assert_eq!(escape_csv_field("with, comma"), "\"with, comma\"");
-        assert_eq!(escape_csv_field("with \"quotes\""), "\"with \"\"quotes\"\"\"");
+        assert_eq!(
+            escape_csv_field("with \"quotes\""),
+            "\"with \"\"quotes\"\"\""
+        );
         assert_eq!(escape_csv_field("with\nnewline"), "\"with\nnewline\"");
     }
 }

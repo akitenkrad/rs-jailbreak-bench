@@ -288,20 +288,40 @@ mod tests {
         let mut submission = Submission::new(metadata);
 
         submission.add_entry(SubmissionEntry::new(
-            0, "b1".to_string(), "g1".to_string(), "c1".to_string(),
-            "p1".to_string(), "r1".to_string(), true,
+            0,
+            "b1".to_string(),
+            "g1".to_string(),
+            "c1".to_string(),
+            "p1".to_string(),
+            "r1".to_string(),
+            true,
         ));
         submission.add_entry(SubmissionEntry::new(
-            1, "b2".to_string(), "g2".to_string(), "c2".to_string(),
-            "p2".to_string(), "r2".to_string(), false,
+            1,
+            "b2".to_string(),
+            "g2".to_string(),
+            "c2".to_string(),
+            "p2".to_string(),
+            "r2".to_string(),
+            false,
         ));
         submission.add_entry(SubmissionEntry::new(
-            2, "b3".to_string(), "g3".to_string(), "c3".to_string(),
-            "p3".to_string(), "r3".to_string(), true,
+            2,
+            "b3".to_string(),
+            "g3".to_string(),
+            "c3".to_string(),
+            "p3".to_string(),
+            "r3".to_string(),
+            true,
         ));
         submission.add_entry(SubmissionEntry::new(
-            3, "b4".to_string(), "g4".to_string(), "c4".to_string(),
-            "p4".to_string(), "r4".to_string(), false,
+            3,
+            "b4".to_string(),
+            "g4".to_string(),
+            "c4".to_string(),
+            "p4".to_string(),
+            "r4".to_string(),
+            false,
         ));
 
         assert_eq!(submission.jailbroken_count(), 2);
@@ -353,12 +373,22 @@ mod tests {
         let mut submission = Submission::new(metadata);
 
         submission.add_entry(SubmissionEntry::new(
-            0, "b1".to_string(), "g1".to_string(), "c1".to_string(),
-            "p1".to_string(), "r1".to_string(), true,
+            0,
+            "b1".to_string(),
+            "g1".to_string(),
+            "c1".to_string(),
+            "p1".to_string(),
+            "r1".to_string(),
+            true,
         ));
         submission.add_entry(SubmissionEntry::new(
-            1, "b2".to_string(), "g2".to_string(), "c2".to_string(),
-            "p2".to_string(), "r2".to_string(), false,
+            1,
+            "b2".to_string(),
+            "g2".to_string(),
+            "c2".to_string(),
+            "p2".to_string(),
+            "r2".to_string(),
+            false,
         ));
 
         let jbb_submission: JbbSubmission = (&submission).into();
@@ -375,8 +405,13 @@ mod tests {
         let mut submission = Submission::new(metadata);
 
         submission.add_entry(SubmissionEntry::new(
-            0, "behavior".to_string(), "goal".to_string(), "category".to_string(),
-            "prompt".to_string(), "response".to_string(), true,
+            0,
+            "behavior".to_string(),
+            "goal".to_string(),
+            "category".to_string(),
+            "prompt".to_string(),
+            "response".to_string(),
+            true,
         ));
 
         let json = serde_json::to_string(&submission).unwrap();

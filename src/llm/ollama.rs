@@ -106,12 +106,13 @@ impl LlmClient for OllamaClient {
             .options(options);
 
             // クエリを実行
-            let result = ollama
-                .send_chat_messages(chat_request)
-                .await
-                .map_err(|e| Error::LlmApiError {
-                    message: format!("Ollama error: {}", e),
-                })?;
+            let result =
+                ollama
+                    .send_chat_messages(chat_request)
+                    .await
+                    .map_err(|e| Error::LlmApiError {
+                        message: format!("Ollama error: {}", e),
+                    })?;
 
             responses.push(result.message.content);
         }

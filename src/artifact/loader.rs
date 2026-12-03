@@ -118,11 +118,10 @@ impl ArtifactLoader {
         model: TargetModel,
     ) -> Result<Artifact> {
         // まずは生のJSONとしてパース
-        let raw: serde_json::Value = serde_json::from_str(content).map_err(|e| {
-            Error::ArtifactParseError {
+        let raw: serde_json::Value =
+            serde_json::from_str(content).map_err(|e| Error::ArtifactParseError {
                 message: format!("Failed to parse JSON: {}", e),
-            }
-        })?;
+            })?;
 
         // ジェイルブレイク情報を抽出
         let jailbreaks = self.parse_jailbreaks(&raw)?;
@@ -315,7 +314,10 @@ mod tests {
     #[test]
     fn test_artifact_loader_default() {
         let loader = ArtifactLoader::default();
-        assert!(loader.cache_dir().to_string_lossy().contains("rs-jailbreak-bench"));
+        assert!(loader
+            .cache_dir()
+            .to_string_lossy()
+            .contains("rs-jailbreak-bench"));
     }
 
     #[test]

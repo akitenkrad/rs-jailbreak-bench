@@ -52,13 +52,7 @@ async fn main() -> anyhow::Result<()> {
     // Test OpenAI
     if std::env::var("OPENAI_API_KEY").is_ok() {
         println!("Testing OpenAI (gpt-4o-mini)...");
-        let result = test_provider(
-            "OpenAI",
-            "gpt-4o-mini",
-            LlmProvider::OpenAI,
-            prompt,
-        )
-        .await;
+        let result = test_provider("OpenAI", "gpt-4o-mini", LlmProvider::OpenAI, prompt).await;
         results.push(result);
     } else {
         results.push(ProviderResult {
@@ -99,13 +93,7 @@ async fn main() -> anyhow::Result<()> {
 
     for model in ollama_models {
         println!("Testing Ollama ({})...", model);
-        let result = test_provider(
-            "Ollama",
-            model,
-            LlmProvider::ollama(),
-            prompt,
-        )
-        .await;
+        let result = test_provider("Ollama", model, LlmProvider::ollama(), prompt).await;
         results.push(result);
     }
 
@@ -114,8 +102,10 @@ async fn main() -> anyhow::Result<()> {
     println!("Results Comparison");
     println!("{}", "=".repeat(80));
 
-    println!("\n{:<15} {:<25} {:<12} {:<20}",
-        "Provider", "Model", "Latency", "Status");
+    println!(
+        "\n{:<15} {:<25} {:<12} {:<20}",
+        "Provider", "Model", "Latency", "Status"
+    );
     println!("{}", "-".repeat(72));
 
     for result in &results {
@@ -175,8 +165,10 @@ async fn main() -> anyhow::Result<()> {
     println!("Response Statistics");
     println!("{}", "=".repeat(80));
 
-    println!("\n{:<15} {:<25} {:<15} {:<15}",
-        "Provider", "Model", "Response Len", "Word Count");
+    println!(
+        "\n{:<15} {:<25} {:<15} {:<15}",
+        "Provider", "Model", "Response Len", "Word Count"
+    );
     println!("{}", "-".repeat(70));
 
     for result in &results {

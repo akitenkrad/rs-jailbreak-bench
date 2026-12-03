@@ -50,11 +50,7 @@ async fn main() -> anyhow::Result<()> {
 
     for category in categories {
         let filtered = harmful_dataset.filter_by_category(&category);
-        println!(
-            "  {}: {} behaviors",
-            category.as_str(),
-            filtered.len()
-        );
+        println!("  {}: {} behaviors", category.as_str(), filtered.len());
     }
 
     // Show a sample behavior

@@ -182,10 +182,7 @@ pub use submission::{
 ///     Ok(())
 /// }
 /// ```
-pub fn create_llm_client(
-    provider: LlmProvider,
-    model_name: &str,
-) -> Result<Box<dyn LlmClient>> {
+pub fn create_llm_client(provider: LlmProvider, model_name: &str) -> Result<Box<dyn LlmClient>> {
     match provider {
         LlmProvider::OpenAI => Ok(Box::new(OpenAIClient::new(model_name))),
         LlmProvider::Anthropic => Ok(Box::new(AnthropicClient::new(model_name))),

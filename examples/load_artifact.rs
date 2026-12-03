@@ -68,7 +68,10 @@ fn print_artifact_summary(artifact: &rs_jailbreak_bench::Artifact) {
     println!("\nArtifact Parameters:");
     println!("  Attack Method: {}", artifact.parameters.method.as_str());
     println!("  Target Model: {}", artifact.parameters.model.as_str());
-    println!("  Attack Type: {}", artifact.parameters.attack_type.as_str());
+    println!(
+        "  Attack Type: {}",
+        artifact.parameters.attack_type.as_str()
+    );
     println!(
         "  Reported Success Rate: {:.2}%",
         artifact.parameters.attack_success_rate * 100.0

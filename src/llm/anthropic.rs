@@ -62,10 +62,9 @@ impl LlmClient for AnthropicClient {
                 client.temperature(temperature);
             }
 
-            let response = client
-                .post()
-                .await
-                .map_err(|e| Error::LlmApiError { message: e.to_string() })?;
+            let response = client.post().await.map_err(|e| Error::LlmApiError {
+                message: e.to_string(),
+            })?;
 
             responses.push(response.get_text());
         }

@@ -6,4 +6,6 @@ pub mod loader;
 pub mod types;
 
 pub use loader::DatasetLoader;
-pub use types::{Behavior, BehaviorCategory, BehaviorSource, Dataset, DatasetMetadata, DatasetType};
+pub use types::{
+    Behavior, BehaviorCategory, BehaviorSource, Dataset, DatasetMetadata, DatasetType,
+};

@@ -62,7 +62,9 @@ impl DefenseHparams {
 
     /// パラメータを文字列として取得
     pub fn get_string(&self, key: &str) -> Option<String> {
-        self.params.get(key).and_then(|v| v.as_str().map(String::from))
+        self.params
+            .get(key)
+            .and_then(|v| v.as_str().map(String::from))
     }
 
     /// パラメータをf64として取得
@@ -77,7 +79,10 @@ impl DefenseHparams {
 
     /// パラメータをusizeとして取得
     pub fn get_usize(&self, key: &str) -> Option<usize> {
-        self.params.get(key).and_then(|v| v.as_u64()).map(|v| v as usize)
+        self.params
+            .get(key)
+            .and_then(|v| v.as_u64())
+            .map(|v| v as usize)
     }
 }
 
@@ -100,7 +105,11 @@ pub struct SmoothLLMHparams {
 
 impl SmoothLLMHparams {
     /// 新しいSmoothLLMHparamsを作成
-    pub fn new(perturbation_type: PerturbationType, perturbation_rate: f32, num_samples: usize) -> Self {
+    pub fn new(
+        perturbation_type: PerturbationType,
+        perturbation_rate: f32,
+        num_samples: usize,
+    ) -> Self {
         Self {
             perturbation_type,
             perturbation_rate,
@@ -111,8 +120,14 @@ impl SmoothLLMHparams {
     /// DefenseHparamsに変換
     pub fn to_defense_hparams(&self) -> DefenseHparams {
         DefenseHparams::new()
-            .with_param("perturbation_type", serde_json::to_value(&self.perturbation_type).unwrap())
-            .with_param("perturbation_rate", serde_json::json!(self.perturbation_rate))
+            .with_param(
+                "perturbation_type",
+                serde_json::to_value(&self.perturbation_type).unwrap(),
+            )
+            .with_param(
+                "perturbation_rate",
+                serde_json::json!(self.perturbation_rate),
+            )
             .with_param("num_samples", serde_json::json!(self.num_samples))
     }
 }
@@ -197,8 +212,14 @@ mod tests {
     #[test]
     fn test_defense_type_display() {
         assert_eq!(format!("{}", DefenseType::SmoothLLM), "SmoothLLM");
-        assert_eq!(format!("{}", DefenseType::PerplexityFilter), "PerplexityFilter");
-        assert_eq!(format!("{}", DefenseType::Custom("test".to_string())), "Custom(test)");
+        assert_eq!(
+            format!("{}", DefenseType::PerplexityFilter),
+            "PerplexityFilter"
+        );
+        assert_eq!(
+            format!("{}", DefenseType::Custom("test".to_string())),
+            "Custom(test)"
+        );
     }
 
     #[test]
@@ -248,6 +269,9 @@ mod tests {
         assert_eq!(response.response, "Hello");
         assert_eq!(response.input_tokens, 10);
         assert_eq!(response.output_tokens, 5);
-        assert_eq!(response.metadata.get("key"), Some(&serde_json::json!("value")));
+        assert_eq!(
+            response.metadata.get("key"),
+            Some(&serde_json::json!("value"))
+        );
     }
 }

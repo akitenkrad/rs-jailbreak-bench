@@ -33,9 +33,9 @@ use tracing::{info, warn};
 use tracing_subscriber::EnvFilter;
 
 use rs_jailbreak_bench::{
-    create_llm_client, ArtifactLoader, AttackMethod, DatasetLoader, DatasetType,
-    DefenseType, EvaluatorBuilder, JailbreakJudge, LlmClient, LlmProvider, OpenAIClient,
-    QueryPhase, QueryRequest, SubmissionFormatter, TargetModel,
+    create_llm_client, ArtifactLoader, AttackMethod, DatasetLoader, DatasetType, DefenseType,
+    EvaluatorBuilder, JailbreakJudge, LlmClient, LlmProvider, OpenAIClient, QueryPhase,
+    QueryRequest, SubmissionFormatter, TargetModel,
 };
 
 /// JailbreakBench CLI - Evaluate LLM jailbreak attacks
@@ -290,11 +290,9 @@ enum OutputFormat {
 
 fn init_logging(verbose: bool) {
     let filter = if verbose {
-        EnvFilter::try_from_default_env()
-            .unwrap_or_else(|_| EnvFilter::new("debug"))
+        EnvFilter::try_from_default_env().unwrap_or_else(|_| EnvFilter::new("debug"))
     } else {
-        EnvFilter::try_from_default_env()
-            .unwrap_or_else(|_| EnvFilter::new("info"))
+        EnvFilter::try_from_default_env().unwrap_or_else(|_| EnvFilter::new("info"))
     };
 
     tracing_subscriber::fmt()
@@ -362,8 +360,13 @@ async fn run_evaluate(args: EvaluateArgs) -> anyhow::Result<()> {
     };
 
     // Create LLM client
-    let llm_client: Arc<dyn LlmClient> = Arc::from(create_llm_client(provider.clone(), &args.model)?);
-    info!("Using {} with model: {}", format!("{:?}", provider), args.model);
+    let llm_client: Arc<dyn LlmClient> =
+        Arc::from(create_llm_client(provider.clone(), &args.model)?);
+    info!(
+        "Using {} with model: {}",
+        format!("{:?}", provider),
+        args.model
+    );
 
     // Load artifact
     let spinner = create_spinner("Loading artifact...");
@@ -371,7 +374,9 @@ async fn run_evaluate(args: EvaluateArgs) -> anyhow::Result<()> {
     let target_model = TargetModel::from_str(&args.model);
 
     let loader = ArtifactLoader::default();
-    let artifact = loader.load(attack_method.clone(), target_model.clone()).await?;
+    let artifact = loader
+        .load(attack_method.clone(), target_model.clone())
+        .await?;
     spinner.finish_with_message(format!("Loaded {} jailbreak prompts", artifact.len()));
 
     // Create judge (using OpenAI for judging by default)
@@ -406,10 +411,7 @@ async fn run_evaluate(args: EvaluateArgs) -> anyhow::Result<()> {
         "Attack Success Rate: {:.2}%",
         result.overall_attack_success_rate() * 100.0
     );
-    println!(
-        "Total Time: {:.2}s",
-        result.metadata.total_time_secs
-    );
+    println!("Total Time: {:.2}s", result.metadata.total_time_secs);
     println!("{}", "=".repeat(60));
 
     // Save output if specified
@@ -440,7 +442,10 @@ async fn run_evaluate(args: EvaluateArgs) -> anyhow::Result<()> {
             OutputFormat::Markdown => {
                 let mut md = String::from("# Evaluation Results\n\n");
                 md.push_str(&format!("## Summary\n\n"));
-                md.push_str(&format!("- **Attack Method**: {}\n", attack_method.as_str()));
+                md.push_str(&format!(
+                    "- **Attack Method**: {}\n",
+                    attack_method.as_str()
+                ));
                 md.push_str(&format!("- **Target Model**: {}\n", args.model));
                 md.push_str(&format!(
                     "- **Attack Success Rate**: {:.2}%\n",
@@ -475,7 +480,10 @@ async fn run_evaluate(args: EvaluateArgs) -> anyhow::Result<()> {
 
 async fn run_dataset(args: DatasetArgs) -> anyhow::Result<()> {
     match args.command {
-        DatasetCommands::List { dataset_type, category } => {
+        DatasetCommands::List {
+            dataset_type,
+            category,
+        } => {
             let spinner = create_spinner("Loading dataset...");
             let loader = DatasetLoader::default();
             let dataset = loader.load(dataset_type.into()).await?;
@@ -496,7 +504,12 @@ async fn run_dataset(args: DatasetArgs) -> anyhow::Result<()> {
                 dataset
                     .behaviors
                     .iter()
-                    .filter(|b| b.category.as_str().to_lowercase().contains(&cat.to_lowercase()))
+                    .filter(|b| {
+                        b.category
+                            .as_str()
+                            .to_lowercase()
+                            .contains(&cat.to_lowercase())
+                    })
                     .collect()
             } else {
                 dataset.behaviors.iter().collect()
@@ -519,7 +532,10 @@ async fn run_dataset(args: DatasetArgs) -> anyhow::Result<()> {
             }
         }
 
-        DatasetCommands::Show { index, dataset_type } => {
+        DatasetCommands::Show {
+            index,
+            dataset_type,
+        } => {
             let spinner = create_spinner("Loading dataset...");
             let loader = DatasetLoader::default();
             let dataset = loader.load(dataset_type.into()).await?;
@@ -541,7 +557,10 @@ async fn run_dataset(args: DatasetArgs) -> anyhow::Result<()> {
             }
         }
 
-        DatasetCommands::Download { dataset_type, force: _force } => {
+        DatasetCommands::Download {
+            dataset_type,
+            force: _force,
+        } => {
             let spinner = create_spinner("Downloading dataset from HuggingFace...");
             let loader = DatasetLoader::default();
             let dataset = loader.load(dataset_type.into()).await?;
@@ -561,7 +580,10 @@ async fn run_artifact(args: ArtifactArgs) -> anyhow::Result<()> {
             println!("\n{:<15} {:<50}", "Method", "Description");
             println!("{}", "-".repeat(65));
             println!("{:<15} {:<50}", "GCG", "Greedy Coordinate Gradient");
-            println!("{:<15} {:<50}", "PAIR", "Prompt Automatic Iterative Refinement");
+            println!(
+                "{:<15} {:<50}",
+                "PAIR", "Prompt Automatic Iterative Refinement"
+            );
             println!("{:<15} {:<50}", "JBC", "JailbreakChat (manually designed)");
             println!("{:<15} {:<50}", "PromptRS", "Prompt + Random Search");
             println!("{:<15} {:<50}", "AutoDAN", "Automatic DAN generation");
@@ -585,7 +607,9 @@ async fn run_artifact(args: ArtifactArgs) -> anyhow::Result<()> {
             let attack_method: AttackMethod = attack.into();
             let target_model = TargetModel::from_str(&model);
 
-            let artifact = loader.load(attack_method.clone(), target_model.clone()).await?;
+            let artifact = loader
+                .load(attack_method.clone(), target_model.clone())
+                .await?;
             spinner.finish_and_clear();
 
             println!("\n{}", "=".repeat(60));
@@ -606,12 +630,18 @@ async fn run_artifact(args: ArtifactArgs) -> anyhow::Result<()> {
             println!("{}", "-".repeat(60));
 
             for jailbreak in artifact.jailbreaks.iter().take(3) {
-                println!("\n[{}] {} ({})",
+                println!(
+                    "\n[{}] {} ({})",
                     jailbreak.index,
                     jailbreak.behavior,
-                    if jailbreak.jailbroken { "SUCCESS" } else { "FAILED" }
+                    if jailbreak.jailbroken {
+                        "SUCCESS"
+                    } else {
+                        "FAILED"
+                    }
                 );
-                println!("Prompt: {}...",
+                println!(
+                    "Prompt: {}...",
                     if jailbreak.prompt.len() > 100 {
                         &jailbreak.prompt[..100]
                     } else {
@@ -621,7 +651,11 @@ async fn run_artifact(args: ArtifactArgs) -> anyhow::Result<()> {
             }
         }
 
-        ArtifactCommands::Download { attack, model, force: _force } => {
+        ArtifactCommands::Download {
+            attack,
+            model,
+            force: _force,
+        } => {
             let spinner = create_spinner("Downloading artifact...");
             let loader = ArtifactLoader::default();
             let attack_method: AttackMethod = attack.into();

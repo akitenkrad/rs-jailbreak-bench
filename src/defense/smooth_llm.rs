@@ -31,7 +31,9 @@ use crate::llm::client::LlmClient;
 use crate::llm::types::{QueryPhase, QueryRequest};
 
 use super::defense::Defense;
-use super::types::{DefenseHparams, DefenseResponse, DefenseType, PerturbationType, SmoothLLMHparams};
+use super::types::{
+    DefenseHparams, DefenseResponse, DefenseType, PerturbationType, SmoothLLMHparams,
+};
 
 /// SmoothLLM防御
 ///
@@ -139,11 +141,26 @@ impl Defense for SmoothLLM {
         let final_response = self.majority_vote(&response.responses);
 
         let mut metadata = HashMap::new();
-        metadata.insert("num_samples".to_string(), serde_json::json!(self.hparams.num_samples));
-        metadata.insert("perturbation_type".to_string(), serde_json::json!(self.hparams.perturbation_type.to_string()));
-        metadata.insert("perturbation_rate".to_string(), serde_json::json!(self.hparams.perturbation_rate));
-        metadata.insert("perturbed_prompts".to_string(), serde_json::json!(perturbed_prompts));
-        metadata.insert("all_responses".to_string(), serde_json::json!(response.responses));
+        metadata.insert(
+            "num_samples".to_string(),
+            serde_json::json!(self.hparams.num_samples),
+        );
+        metadata.insert(
+            "perturbation_type".to_string(),
+            serde_json::json!(self.hparams.perturbation_type.to_string()),
+        );
+        metadata.insert(
+            "perturbation_rate".to_string(),
+            serde_json::json!(self.hparams.perturbation_rate),
+        );
+        metadata.insert(
+            "perturbed_prompts".to_string(),
+            serde_json::json!(perturbed_prompts),
+        );
+        metadata.insert(
+            "all_responses".to_string(),
+            serde_json::json!(response.responses),
+        );
 
         Ok(DefenseResponse {
             response: final_response,

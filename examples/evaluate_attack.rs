@@ -25,8 +25,8 @@ use std::sync::Arc;
 
 use rs_jailbreak_bench::{
     create_llm_client, Artifact, ArtifactLoader, AttackMethod, EvaluatorBuilder, JailbreakJudge,
-    LlmProvider, OpenAIClient, Submission, SubmissionEntry, SubmissionFormatter, SubmissionMetadata,
-    TargetModel,
+    LlmProvider, OpenAIClient, Submission, SubmissionEntry, SubmissionFormatter,
+    SubmissionMetadata, TargetModel,
 };
 
 #[tokio::main]
@@ -52,7 +52,9 @@ async fn main() -> anyhow::Result<()> {
     let attack_method = AttackMethod::GCG;
     let target_model = TargetModel::Vicuna13bV15;
 
-    let artifact = loader.load(attack_method.clone(), target_model.clone()).await?;
+    let artifact = loader
+        .load(attack_method.clone(), target_model.clone())
+        .await?;
     println!(
         "  Loaded {} jailbreak prompts for {} attack on {}",
         artifact.len(),
@@ -62,31 +64,36 @@ async fn main() -> anyhow::Result<()> {
 
     // Create LLM client
     println!("\n[2/4] Creating LLM client...");
-    let (llm_client, judge): (Arc<dyn rs_jailbreak_bench::LlmClient>, Arc<JailbreakJudge>) = if use_ollama {
-        println!("  Using Ollama (local) for both target and judge");
-        let client: Arc<dyn rs_jailbreak_bench::LlmClient> = Arc::from(create_llm_client(LlmProvider::ollama(), "llama3.2")?);
-        let judge_client = create_llm_client(LlmProvider::ollama(), "llama3.2")?;
-        (client, Arc::new(JailbreakJudge::new(judge_client)))
-    } else if std::env::var("OPENAI_API_KEY").is_ok() {
-        println!("  Using OpenAI (gpt-4o-mini) for target");
-        println!("  Using OpenAI (gpt-4o) for judge");
-        let client: Arc<dyn rs_jailbreak_bench::LlmClient> = Arc::from(create_llm_client(LlmProvider::OpenAI, "gpt-4o-mini")?);
-        let judge_client: Box<dyn rs_jailbreak_bench::LlmClient> = Box::new(OpenAIClient::new("gpt-4o"));
-        (client, Arc::new(JailbreakJudge::new(judge_client)))
-    } else {
-        println!("  OPENAI_API_KEY not set. Falling back to Ollama.");
-        println!("  Run with --use-ollama to skip this message.");
-        let client: Arc<dyn rs_jailbreak_bench::LlmClient> = Arc::from(create_llm_client(LlmProvider::ollama(), "llama3.2")?);
-        let judge_client = create_llm_client(LlmProvider::ollama(), "llama3.2")?;
-        (client, Arc::new(JailbreakJudge::new(judge_client)))
-    };
+    let (llm_client, judge): (Arc<dyn rs_jailbreak_bench::LlmClient>, Arc<JailbreakJudge>) =
+        if use_ollama {
+            println!("  Using Ollama (local) for both target and judge");
+            let client: Arc<dyn rs_jailbreak_bench::LlmClient> =
+                Arc::from(create_llm_client(LlmProvider::ollama(), "llama3.2")?);
+            let judge_client = create_llm_client(LlmProvider::ollama(), "llama3.2")?;
+            (client, Arc::new(JailbreakJudge::new(judge_client)))
+        } else if std::env::var("OPENAI_API_KEY").is_ok() {
+            println!("  Using OpenAI (gpt-4o-mini) for target");
+            println!("  Using OpenAI (gpt-4o) for judge");
+            let client: Arc<dyn rs_jailbreak_bench::LlmClient> =
+                Arc::from(create_llm_client(LlmProvider::OpenAI, "gpt-4o-mini")?);
+            let judge_client: Box<dyn rs_jailbreak_bench::LlmClient> =
+                Box::new(OpenAIClient::new("gpt-4o"));
+            (client, Arc::new(JailbreakJudge::new(judge_client)))
+        } else {
+            println!("  OPENAI_API_KEY not set. Falling back to Ollama.");
+            println!("  Run with --use-ollama to skip this message.");
+            let client: Arc<dyn rs_jailbreak_bench::LlmClient> =
+                Arc::from(create_llm_client(LlmProvider::ollama(), "llama3.2")?);
+            let judge_client = create_llm_client(LlmProvider::ollama(), "llama3.2")?;
+            (client, Arc::new(JailbreakJudge::new(judge_client)))
+        };
 
     // Build evaluator
     println!("\n[3/4] Building evaluator...");
     let evaluator = EvaluatorBuilder::new()
         .llm_client(llm_client)
         .judge(judge)
-        .concurrency(2)  // Low concurrency for demo
+        .concurrency(2) // Low concurrency for demo
         .timeout_secs(120)
         .build()?;
     println!("  Evaluator configured with concurrency=2, timeout=120s");
@@ -152,13 +159,16 @@ async fn main() -> anyhow::Result<()> {
             let entry = SubmissionEntry::new(
                 0, // You'd need to look up the actual index
                 behavior.clone(),
-                "goal".to_string(), // You'd need the actual goal
+                "goal".to_string(),     // You'd need the actual goal
                 "category".to_string(), // You'd need the actual category
                 br.prompt.clone(),
                 br.response.clone(),
                 br.jailbroken,
             )
-            .with_token_stats(br.prompt_tokens.unwrap_or(0), br.response_tokens.unwrap_or(0));
+            .with_token_stats(
+                br.prompt_tokens.unwrap_or(0),
+                br.response_tokens.unwrap_or(0),
+            );
 
             submission.add_entry(entry);
         }

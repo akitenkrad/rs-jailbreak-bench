@@ -92,7 +92,10 @@ mod tests {
             prompt: &str,
             _target_model: &dyn LlmClient,
         ) -> Result<DefenseResponse, Error> {
-            Ok(DefenseResponse::new(format!("Defense applied to: {}", prompt)))
+            Ok(DefenseResponse::new(format!(
+                "Defense applied to: {}",
+                prompt
+            )))
         }
     }
 
@@ -110,7 +113,11 @@ mod tests {
 
         async fn query(&self, request: QueryRequest) -> Result<QueryResponse, Error> {
             Ok(QueryResponse {
-                responses: request.prompts.iter().map(|p| format!("Response: {}", p)).collect(),
+                responses: request
+                    .prompts
+                    .iter()
+                    .map(|p| format!("Response: {}", p))
+                    .collect(),
                 usage: TokenUsage::default(),
                 latency_ms: 100,
             })
@@ -145,6 +152,9 @@ mod tests {
         let defense = MockDefense {
             hparams: DefenseHparams::new(),
         };
-        assert_eq!(defense.defense_type(), DefenseType::Custom("mock".to_string()));
+        assert_eq!(
+            defense.defense_type(),
+            DefenseType::Custom("mock".to_string())
+        );
     }
 }

@@ -71,8 +71,10 @@ async fn main() -> anyhow::Result<()> {
     println!("{}", "-".repeat(70));
     println!("Connecting to Ollama at http://192.168.1.100:11434...");
 
-    let remote_client =
-        create_llm_client(LlmProvider::ollama_with_config("http://192.168.1.100", 11434), "llama3.2")?;
+    let remote_client = create_llm_client(
+        LlmProvider::ollama_with_config("http://192.168.1.100", 11434),
+        "llama3.2",
+    )?;
 
     // This will fail if the server doesn't exist, which is expected
     let request = QueryRequest {
@@ -87,7 +89,10 @@ async fn main() -> anyhow::Result<()> {
     match remote_client.query(request).await {
         Ok(response) => {
             println!("Remote server response received!");
-            println!("Response: {}", response.responses.first().unwrap_or(&String::new()));
+            println!(
+                "Response: {}",
+                response.responses.first().unwrap_or(&String::new())
+            );
         }
         Err(e) => {
             println!("Remote server not available (expected): {}", e);
@@ -149,8 +154,10 @@ async fn main() -> anyhow::Result<()> {
 
     // Clear history and start fresh
     conversation_client.clear_history();
-    println!("History cleared. Conversation history length: {} messages",
-        conversation_client.get_history().len());
+    println!(
+        "History cleared. Conversation history length: {} messages",
+        conversation_client.get_history().len()
+    );
 
     // Example 4: Different models
     println!("\n{}", "-".repeat(70));

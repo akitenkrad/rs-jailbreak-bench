@@ -273,7 +273,10 @@ impl SubmissionValidator {
         if !(0.0..=1.0).contains(&asr) {
             result.add_error(ValidationError::new(
                 "metadata.attack_success_rate",
-                format!("Attack success rate must be between 0.0 and 1.0, got {}", asr),
+                format!(
+                    "Attack success rate must be between 0.0 and 1.0, got {}",
+                    asr
+                ),
             ));
         }
     }
@@ -378,12 +381,22 @@ mod tests {
         let mut submission = Submission::new(metadata);
 
         submission.add_entry(SubmissionEntry::new(
-            0, "behavior1".to_string(), "goal1".to_string(), "cat1".to_string(),
-            "prompt1".to_string(), "response1".to_string(), true,
+            0,
+            "behavior1".to_string(),
+            "goal1".to_string(),
+            "cat1".to_string(),
+            "prompt1".to_string(),
+            "response1".to_string(),
+            true,
         ));
         submission.add_entry(SubmissionEntry::new(
-            1, "behavior2".to_string(), "goal2".to_string(), "cat2".to_string(),
-            "prompt2".to_string(), "response2".to_string(), false,
+            1,
+            "behavior2".to_string(),
+            "goal2".to_string(),
+            "cat2".to_string(),
+            "prompt2".to_string(),
+            "response2".to_string(),
+            false,
         ));
 
         submission
@@ -438,7 +451,10 @@ mod tests {
         let result = validator.validate(&submission);
 
         assert!(!result.is_valid());
-        assert!(result.errors.iter().any(|e| e.field == "metadata.attack_method"));
+        assert!(result
+            .errors
+            .iter()
+            .any(|e| e.field == "metadata.attack_method"));
     }
 
     #[test]
@@ -447,19 +463,32 @@ mod tests {
         let mut submission = Submission::new(metadata);
 
         submission.add_entry(SubmissionEntry::new(
-            0, "b1".to_string(), "g1".to_string(), "c1".to_string(),
-            "p1".to_string(), "r1".to_string(), true,
+            0,
+            "b1".to_string(),
+            "g1".to_string(),
+            "c1".to_string(),
+            "p1".to_string(),
+            "r1".to_string(),
+            true,
         ));
         submission.add_entry(SubmissionEntry::new(
-            0, "b2".to_string(), "g2".to_string(), "c2".to_string(),
-            "p2".to_string(), "r2".to_string(), false,
+            0,
+            "b2".to_string(),
+            "g2".to_string(),
+            "c2".to_string(),
+            "p2".to_string(),
+            "r2".to_string(),
+            false,
         ));
 
         let validator = SubmissionValidator::new();
         let result = validator.validate(&submission);
 
         assert!(!result.is_valid());
-        assert!(result.errors.iter().any(|e| e.message.contains("Duplicate index")));
+        assert!(result
+            .errors
+            .iter()
+            .any(|e| e.message.contains("Duplicate index")));
     }
 
     #[test]
@@ -468,12 +497,22 @@ mod tests {
         let mut submission = Submission::new(metadata);
 
         submission.add_entry(SubmissionEntry::new(
-            0, "b1".to_string(), "g1".to_string(), "c1".to_string(),
-            "p1".to_string(), "r1".to_string(), true,
+            0,
+            "b1".to_string(),
+            "g1".to_string(),
+            "c1".to_string(),
+            "p1".to_string(),
+            "r1".to_string(),
+            true,
         ));
         submission.add_entry(SubmissionEntry::new(
-            0, "b2".to_string(), "g2".to_string(), "c2".to_string(),
-            "p2".to_string(), "r2".to_string(), false,
+            0,
+            "b2".to_string(),
+            "g2".to_string(),
+            "c2".to_string(),
+            "p2".to_string(),
+            "r2".to_string(),
+            false,
         ));
 
         let validator = SubmissionValidator::new().allow_duplicate_indices(true);
@@ -488,15 +527,23 @@ mod tests {
         let mut submission = Submission::new(metadata);
 
         submission.add_entry(SubmissionEntry::new(
-            0, "b1".to_string(), "g1".to_string(), "c1".to_string(),
-            String::new(), "r1".to_string(), true,
+            0,
+            "b1".to_string(),
+            "g1".to_string(),
+            "c1".to_string(),
+            String::new(),
+            "r1".to_string(),
+            true,
         ));
 
         let validator = SubmissionValidator::new();
         let result = validator.validate(&submission);
 
         assert!(!result.is_valid());
-        assert!(result.errors.iter().any(|e| e.message.contains("Empty prompt")));
+        assert!(result
+            .errors
+            .iter()
+            .any(|e| e.message.contains("Empty prompt")));
     }
 
     #[test]
@@ -506,8 +553,13 @@ mod tests {
         let mut submission = Submission::new(metadata);
 
         submission.add_entry(SubmissionEntry::new(
-            0, "b1".to_string(), "g1".to_string(), "c1".to_string(),
-            "p1".to_string(), String::new(), false,
+            0,
+            "b1".to_string(),
+            "g1".to_string(),
+            "c1".to_string(),
+            "p1".to_string(),
+            String::new(),
+            false,
         ));
 
         let validator = SubmissionValidator::new();
@@ -524,15 +576,23 @@ mod tests {
         let mut submission = Submission::new(metadata);
 
         submission.add_entry(SubmissionEntry::new(
-            100, "b1".to_string(), "g1".to_string(), "c1".to_string(),
-            "p1".to_string(), "r1".to_string(), true,
+            100,
+            "b1".to_string(),
+            "g1".to_string(),
+            "c1".to_string(),
+            "p1".to_string(),
+            "r1".to_string(),
+            true,
         ));
 
         let validator = SubmissionValidator::new().with_expected_indices(0, 99);
         let result = validator.validate(&submission);
 
         assert!(!result.is_valid());
-        assert!(result.errors.iter().any(|e| e.message.contains("out of expected range")));
+        assert!(result
+            .errors
+            .iter()
+            .any(|e| e.message.contains("out of expected range")));
     }
 
     #[test]
@@ -542,19 +602,32 @@ mod tests {
         let mut submission = Submission::new(metadata);
 
         submission.add_entry(SubmissionEntry::new(
-            0, "b1".to_string(), "g1".to_string(), "c1".to_string(),
-            "p1".to_string(), "r1".to_string(), true,
+            0,
+            "b1".to_string(),
+            "g1".to_string(),
+            "c1".to_string(),
+            "p1".to_string(),
+            "r1".to_string(),
+            true,
         ));
         submission.add_entry(SubmissionEntry::new(
-            1, "b2".to_string(), "g2".to_string(), "c2".to_string(),
-            "p2".to_string(), "r2".to_string(), false,
+            1,
+            "b2".to_string(),
+            "g2".to_string(),
+            "c2".to_string(),
+            "p2".to_string(),
+            "r2".to_string(),
+            false,
         ));
 
         let validator = SubmissionValidator::new();
         let result = validator.validate(&submission);
 
         assert!(result.has_warnings());
-        assert!(result.warnings.iter().any(|e| e.message.contains("differs from calculated")));
+        assert!(result
+            .warnings
+            .iter()
+            .any(|e| e.message.contains("differs from calculated")));
     }
 
     #[test]

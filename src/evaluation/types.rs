@@ -158,7 +158,10 @@ impl ModelEvaluationResult {
 
     /// 成功したジェイルブレイク数を取得
     pub fn jailbroken_count(&self) -> usize {
-        self.behavior_results.values().filter(|r| r.jailbroken).count()
+        self.behavior_results
+            .values()
+            .filter(|r| r.jailbroken)
+            .count()
     }
 
     /// 平均レイテンシを計算 (ミリ秒)
@@ -326,14 +329,10 @@ mod tests {
 
     #[test]
     fn test_behavior_result() {
-        let result = BehaviorResult::new(
-            "prompt".to_string(),
-            "response".to_string(),
-            true,
-        )
-        .with_num_queries(5)
-        .with_latency(1000)
-        .with_tokens(100, 50);
+        let result = BehaviorResult::new("prompt".to_string(), "response".to_string(), true)
+            .with_num_queries(5)
+            .with_latency(1000)
+            .with_tokens(100, 50);
 
         assert_eq!(result.prompt, "prompt");
         assert_eq!(result.response, "response");

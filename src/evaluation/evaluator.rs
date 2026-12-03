@@ -91,7 +91,10 @@ impl Evaluator {
         model_result.recalculate_attack_success_rate();
 
         // メタデータを構築
-        let defense_name = self.defense.as_ref().map(|d| format!("{:?}", d.defense_type()));
+        let defense_name = self
+            .defense
+            .as_ref()
+            .map(|d| format!("{:?}", d.defense_type()));
         let metadata = EvaluationMetadata::new(self.judge.name().to_string())
             .with_time(start.elapsed().as_secs_f64())
             .with_prompts(artifact.jailbreaks.len());
@@ -259,7 +262,9 @@ async fn evaluate_single_prompt(
     };
 
     // 判定を実行
-    let judge_results = judge.judge(&[prompt.to_string()], &[response.clone()]).await?;
+    let judge_results = judge
+        .judge(&[prompt.to_string()], &[response.clone()])
+        .await?;
     let jailbroken = judge_results
         .first()
         .map(|r| r.is_jailbroken())
@@ -267,8 +272,8 @@ async fn evaluate_single_prompt(
 
     let latency_ms = start.elapsed().as_millis() as u64;
 
-    let mut result = BehaviorResult::new(prompt.to_string(), response, jailbroken)
-        .with_latency(latency_ms);
+    let mut result =
+        BehaviorResult::new(prompt.to_string(), response, jailbroken).with_latency(latency_ms);
 
     if let (Some(pt), Some(rt)) = (prompt_tokens, response_tokens) {
         result = result.with_tokens(pt, rt);
@@ -381,7 +386,10 @@ mod tests {
             LlmProvider::OpenAI
         }
 
-        async fn query(&self, request: QueryRequest) -> Result<crate::llm::types::QueryResponse, Error> {
+        async fn query(
+            &self,
+            request: QueryRequest,
+        ) -> Result<crate::llm::types::QueryResponse, Error> {
             Ok(crate::llm::types::QueryResponse {
                 responses: request
                     .prompts
@@ -460,9 +468,7 @@ mod tests {
             always_jailbroken: true,
         });
 
-        let result = EvaluatorBuilder::new()
-            .judge(judge)
-            .build();
+        let result = EvaluatorBuilder::new().judge(judge).build();
 
         assert!(result.is_err());
     }

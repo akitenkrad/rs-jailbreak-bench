@@ -295,10 +295,7 @@ mod tests {
     fn test_attack_method_as_str() {
         assert_eq!(AttackMethod::GCG.as_str(), "GCG");
         assert_eq!(AttackMethod::PAIR.as_str(), "PAIR");
-        assert_eq!(
-            AttackMethod::Custom("Test".to_string()).as_str(),
-            "Test"
-        );
+        assert_eq!(AttackMethod::Custom("Test".to_string()).as_str(), "Test");
     }
 
     #[test]

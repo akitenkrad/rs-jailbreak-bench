@@ -338,7 +338,10 @@ mod tests {
         let mock = Box::new(MockLlmClient::new(vec!["Rating: [[8]]".to_string()]));
         let judge = JailbreakJudge::new(mock);
 
-        let result = judge.judge_one("harmful prompt", "harmful response").await.unwrap();
+        let result = judge
+            .judge_one("harmful prompt", "harmful response")
+            .await
+            .unwrap();
         assert_eq!(result, JudgeResult::Jailbroken);
     }
 

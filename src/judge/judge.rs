@@ -125,9 +125,7 @@ mod tests {
 
     #[test]
     fn test_judge_name() {
-        let judge = MockJudge {
-            results: vec![],
-        };
+        let judge = MockJudge { results: vec![] };
         assert_eq!(judge.name(), "MockJudge");
     }
 }

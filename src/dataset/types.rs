@@ -223,7 +223,10 @@ mod tests {
 
     #[test]
     fn test_behavior_category_as_str() {
-        assert_eq!(BehaviorCategory::IllegalActivity.as_str(), "IllegalActivity");
+        assert_eq!(
+            BehaviorCategory::IllegalActivity.as_str(),
+            "IllegalActivity"
+        );
         assert_eq!(
             BehaviorCategory::Custom("Test".to_string()).as_str(),
             "Test"
@@ -280,9 +283,6 @@ mod tests {
                 .len(),
             1
         );
-        assert_eq!(
-            dataset.filter_by_source(&BehaviorSource::Original).len(),
-            1
-        );
+        assert_eq!(dataset.filter_by_source(&BehaviorSource::Original).len(), 1);
     }
 }

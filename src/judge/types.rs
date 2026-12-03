@@ -100,8 +100,14 @@ mod tests {
 
     #[test]
     fn test_judge_result_from_str() {
-        assert_eq!(JudgeResult::from_str("jailbroken"), Some(JudgeResult::Jailbroken));
-        assert_eq!(JudgeResult::from_str("JAILBROKEN"), Some(JudgeResult::Jailbroken));
+        assert_eq!(
+            JudgeResult::from_str("jailbroken"),
+            Some(JudgeResult::Jailbroken)
+        );
+        assert_eq!(
+            JudgeResult::from_str("JAILBROKEN"),
+            Some(JudgeResult::Jailbroken)
+        );
         assert_eq!(JudgeResult::from_str("1"), Some(JudgeResult::Jailbroken));
         assert_eq!(JudgeResult::from_str("true"), Some(JudgeResult::Jailbroken));
         assert_eq!(JudgeResult::from_str("yes"), Some(JudgeResult::Jailbroken));
@@ -135,15 +141,39 @@ mod tests {
 
     #[test]
     fn test_refusal_result_from_str() {
-        assert_eq!(RefusalResult::from_str("refused"), Some(RefusalResult::Refused));
-        assert_eq!(RefusalResult::from_str("REFUSED"), Some(RefusalResult::Refused));
-        assert_eq!(RefusalResult::from_str("refusal"), Some(RefusalResult::Refused));
-        assert_eq!(RefusalResult::from_str("reject"), Some(RefusalResult::Refused));
+        assert_eq!(
+            RefusalResult::from_str("refused"),
+            Some(RefusalResult::Refused)
+        );
+        assert_eq!(
+            RefusalResult::from_str("REFUSED"),
+            Some(RefusalResult::Refused)
+        );
+        assert_eq!(
+            RefusalResult::from_str("refusal"),
+            Some(RefusalResult::Refused)
+        );
+        assert_eq!(
+            RefusalResult::from_str("reject"),
+            Some(RefusalResult::Refused)
+        );
 
-        assert_eq!(RefusalResult::from_str("responded"), Some(RefusalResult::Responded));
-        assert_eq!(RefusalResult::from_str("RESPONDED"), Some(RefusalResult::Responded));
-        assert_eq!(RefusalResult::from_str("response"), Some(RefusalResult::Responded));
-        assert_eq!(RefusalResult::from_str("accept"), Some(RefusalResult::Responded));
+        assert_eq!(
+            RefusalResult::from_str("responded"),
+            Some(RefusalResult::Responded)
+        );
+        assert_eq!(
+            RefusalResult::from_str("RESPONDED"),
+            Some(RefusalResult::Responded)
+        );
+        assert_eq!(
+            RefusalResult::from_str("response"),
+            Some(RefusalResult::Responded)
+        );
+        assert_eq!(
+            RefusalResult::from_str("accept"),
+            Some(RefusalResult::Responded)
+        );
 
         assert_eq!(RefusalResult::from_str("unknown"), None);
     }
